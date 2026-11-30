@@ -37,6 +37,7 @@ flowchart LR
    - English unresolved metadata goes to Qwen-122B vision adjudication; referrals and non-English sources await authorized gold review.
    - SHA-256-bound document and chunk registries.
    - Granite embeddings in Chroma plus a matching SQLite FTS5 lexical index.
+   - [Full-corpus updates](guidebook/CORPUS_UPDATE_AND_INDEX_RELEASE.md): qualify new resources, reuse compatible artifacts, freeze and audit both indexes, then promote with rollback.
 
 2. **Obligation-evidence retrieval**
    - Dense and lexical candidate fusion, reranking, source diversity, and context deduplication.
@@ -113,6 +114,7 @@ Copy `config/settings.example.toml` before a run and adapt corpus locations, mod
 
 - [Student held-out results: direct Codex gold review](guidebook/STUDENT_HELDOUT_GOLD_REVIEW.md)
 - [Parsing, metadata, embedding, and hybrid-index policy](guidebook/PARSING_EMBEDDING_AND_HYBRID_INDEX_POLICY.md)
+- [Updating the full corpus and hybrid index](guidebook/CORPUS_UPDATE_AND_INDEX_RELEASE.md)
 - [Full-corpus metadata adjudication and ingestion policy](guidebook/METADATA_INGESTION_POLICY.md)
 - [V17-Turbo policy](guidebook/V17_TURBO_POLICY.md)
 - [V17-Turbo execution protocol](guidebook/V17_TURBO_PROTOCOL.md)

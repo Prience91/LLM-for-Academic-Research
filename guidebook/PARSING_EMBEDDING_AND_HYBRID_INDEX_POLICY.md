@@ -80,6 +80,10 @@ Parsing and reconciliation are resumable by manifest digest. Embedding is resuma
 
 For expansion toward 20,000 papers, each intake wave repeats the same manifest, incremental parsing, reconciliation, merge, audit, content-version, dual-index, and binding sequence. Scale changes counts, not verification standards.
 
-## Current operational checkpoint
+## 12. Updating the full corpus
+
+The [corpus-update and index-release procedure](CORPUS_UPDATE_AND_INDEX_RELEASE.md) defines the operational sequence for new resources, deferred qualifications, corrections, replacements and removals. Incremental work produces a new release of the full corpus; intake-wave membership remains provenance. Reuse compatible parse/vector artifacts only with recorded identity checks, rebuild matching dense and lexical candidate indexes, validate the complete accepted selection, then perform an authorized coherent promotion with rollback. Candidate build commands must not target serving manifests or databases. The guide distinguishes shipped primitives from deployment-specific assembly, vector reuse, validation and publishing steps.
+
+## Historical operational checkpoint (initial release)
 
 The initial active release contains 1,007 verified documents and 55,002 chunks. Its pre-index audit passed with zero blocking errors. The remaining unresolved or failed source records are deferred for later adjudication and final corpus audit; they are excluded from this release and cannot contaminate either index. The release is content-addressed, so later repairs produce a new version without altering this frozen build.

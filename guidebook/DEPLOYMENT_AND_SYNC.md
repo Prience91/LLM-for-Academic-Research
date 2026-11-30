@@ -16,6 +16,10 @@ bash scripts/run_full_rag_pipeline.sh once
 
 Each cycle promotes completed source-bound adjudications, parses unique documents, materializes accepted passages and builds matching dense/lexical indexes. OpenAlex deferrals never stop the first scan; renewed allowance processes older backlog first. Gold referral is not automatic gold review. The separate historical staged-release publisher on Spark is not a reusable activation command and is not shipped here.
 
+## Updating an existing full corpus
+
+Follow [Updating the full corpus and hybrid index](CORPUS_UPDATE_AND_INDEX_RELEASE.md) for new sources, corrections, withdrawals and replacement releases. Use an isolated candidate root and review all TOML paths: the launcher and index commands write active manifests, so they are not safe staging operations when pointed at the serving workspace. Continuous mode drains metadata deferrals; it is not a permanent new-file watcher or a production release-promotion service. The guide records reuse conditions, additional validation gates, endpoint continuity and rollback, including the separately planned Full_RAG index replacement.
+
 ## V17-Turbo generation and review
 
 Customize model identifiers, protected environment-file locations, corpus/index paths and tokenizer snapshots. Keep Qwen generation (8800) and OSS review (8600) mutually exclusive. The launchers retain model/profile checks and 100-GiB available-memory startup gates. Activate a Linux environment with vLLM, tmux, curl and ss available.
