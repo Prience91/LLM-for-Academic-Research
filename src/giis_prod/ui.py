@@ -120,9 +120,9 @@ _ENTER_SUBMIT_JS = r"""
     if (event.shiftKey) {
       const start = field.selectionStart;
       const end = field.selectionEnd;
-      field.setRangeText("\\n", start, end, "end");
+      field.setRangeText("\n", start, end, "end");
       field.dispatchEvent(new InputEvent("input", {
-        bubbles: true, inputType: "insertLineBreak", data: "\\n"
+        bubbles: true, inputType: "insertLineBreak", data: "\n"
       }));
       return;
     }
