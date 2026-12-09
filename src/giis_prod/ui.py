@@ -105,6 +105,32 @@ _SPLIT_VIEW_JS = r"""
   return () => observer.disconnect();
 })()
 """
+
+_ENTER_SUBMIT_JS = r"""
+(() => {
+  if (document.documentElement.dataset.giisEnterSubmitReady === "true") return;
+  document.documentElement.dataset.giisEnterSubmitReady = "true";
+  document.addEventListener("keydown", (event) => {
+    const field = event.target;
+    if (!(field instanceof HTMLTextAreaElement) || !field.closest("#giis-question-input")) return;
+    if (event.key !== "Enter" || event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
+    event.preventDefault();
+    event.stopPropagation();
+    event.stopImmediatePropagation();
+    if (event.shiftKey) {
+      const start = field.selectionStart;
+      const end = field.selectionEnd;
+      field.setRangeText("\n", start, end, "end");
+      field.dispatchEvent(new InputEvent("input", {
+        bubbles: true, inputType: "insertLineBreak", data: "\n"
+      }));
+      return;
+    }
+    document.querySelector("#giis-submit-question button")?.click();
+  }, true);
+})()
+"""
+
 _CUSTOM_CSS = """
 footer, .gradio-footer { display: none !important; }
 .gradio-container, .gradio-container * {
@@ -366,9 +392,12 @@ def build_app(settings: Settings) -> Any:
                         label="Your research question",
                         lines=2,
                         scale=4,
-                        placeholder="Explore here... Press Shift + Enter to submit",
+                        elem_id="giis-question-input",
+                        placeholder="Enter to submit · Shift+Enter for a new line",
                     )
-                    submit = gr.Button("Submit", variant="primary", scale=1)
+                    submit = gr.Button(
+                        "Submit", variant="primary", scale=1, elem_id="giis-submit-question"
+                    )
                 clear = gr.Button("Clear Chat History", variant="secondary")
 
             gr.HTML(
@@ -508,6 +537,6 @@ def launch_app(settings: Settings) -> None:
         theme=gr.themes.Soft(),
         head=_CUSTOM_HEAD,
         css=_CUSTOM_CSS,
-        js=_SPLIT_VIEW_JS,
+        js=_SPLIT_VIEW_JS + "\n" + _ENTER_SUBMIT_JS,
         footer_links=[],
     )
